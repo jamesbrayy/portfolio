@@ -98,24 +98,80 @@ import { projectsData } from '../data/projects.js';
               </div>
             </div>
             <div class="contents">
-              <p class="contents-label">units taken</p>
-              <div class="content-scroll-wrap">
-                <button class="edu-scroll-btn left" aria-label="Scroll left">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M7.5 2L3.5 6L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <div class="content-scroll">
-                  <span class="stack-tag">Multivariable Calculus (MATH1011)</span>
-                  <span class="stack-tag">Mathematical Theory and Methods (MATH1012)</span>
-                  <span class="stack-tag">Mathematical Analysis (MATH1013)</span>
-                  <span class="stack-tag">Classical and Frontier Physics (PHYS1100)</span>
+              <div class="semester-carousel" aria-label="University semester progression">
+                <div class="content-scroll-wrap semester-scroll-wrap">
+                  <button class="edu-scroll-btn left" aria-label="Scroll semester left">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M7.5 2L3.5 6L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+
+                  <div class="content-scroll semester-scroll">
+                    <article class="semester-panel" aria-label="2026 Semester 1">
+                      <div class="semester-header">
+                        <span class="semester-year">2026</span>
+                        <span class="semester-name">semester 1</span>
+                      </div>
+                      <div class="unit-list" aria-label="Semester 1 units and grades">
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">PHYS1100</span>
+                          <span class="unit-name">Classical and Frontier Physics</span>
+                          <span class="unit-grade" data-letter="HD" data-number="94">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">MATH1011</span>
+                          <span class="unit-name">Multivariable Calculus</span>
+                          <span class="unit-grade" data-letter="HD" data-number="88">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">MATH1012</span>
+                          <span class="unit-name">Mathematical Theory and Methods</span>
+                          <span class="unit-grade" data-letter="HD" data-number="82">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">MATH1013</span>
+                          <span class="unit-name">Mathematical Analysis</span>
+                          <span class="unit-grade" data-letter="CR" data-number="66">CR</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="semester-panel" aria-label="2026 Semester 2">
+                      <div class="semester-header">
+                        <span class="semester-year">2026</span>
+                        <span class="semester-name">semester 2</span>
+                      </div>
+                      <div class="unit-list" aria-label="Semester 2 units and grades">
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">PHYS1200</span>
+                          <span class="unit-name">Modern and Frontier Physics</span>
+                          <span class="unit-grade" data-letter="HD" data-number="92">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">ENSC2003</span>
+                          <span class="unit-name">Electrical Engineering Fundamentals</span>
+                          <span class="unit-grade" data-letter="HD" data-number="93">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">MATH2032</span>
+                          <span class="unit-name">Complex and Fourier Analysis</span>
+                          <span class="unit-grade" data-letter="HD" data-number="90">HD</span>
+                        </div>
+                        <div class="unit-item" tabindex="0">
+                          <span class="unit-code">CITS1401</span>
+                          <span class="unit-name">Computational Thinking with Python</span>
+                          <span class="unit-grade" data-letter="HD" data-number="95">HD</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <button class="edu-scroll-btn right" aria-label="Scroll semester right">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M4.5 2L8.5 6L4.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
                 </div>
-                <button class="edu-scroll-btn right" aria-label="Scroll right">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M4.5 2L8.5 6L4.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
               </div>
             </div>
           </div>
@@ -286,7 +342,7 @@ import { projectsData } from '../data/projects.js';
     setTimeout(type, 600);
   }
 
-  document.querySelectorAll<HTMLElement>('.content-scroll-wrap').forEach(wrap => {
+  function setupScrollControls(wrap: HTMLElement) {
     const scroll  = wrap.querySelector<HTMLElement>('.content-scroll')!;
     const btnLeft = wrap.querySelector<HTMLElement>('.edu-scroll-btn.left')!;
     const btnRight= wrap.querySelector<HTMLElement>('.edu-scroll-btn.right')!;
@@ -302,7 +358,7 @@ import { projectsData } from '../data/projects.js';
     new ResizeObserver(updateBtns).observe(scroll);
     updateBtns();
 
-    const STEP = 160;
+    const STEP = wrap.classList.contains('semester-scroll-wrap') ? 420 : 160;
     btnLeft.addEventListener('click',  () => scroll.scrollBy({ left: -STEP, behavior: 'smooth' }));
     btnRight.addEventListener('click', () => scroll.scrollBy({ left:  STEP, behavior: 'smooth' }));
 
@@ -328,6 +384,28 @@ import { projectsData } from '../data/projects.js';
       e.preventDefault();
       scroll.scrollBy({ left: e.deltaY * 1.5, behavior: 'smooth' });
     }, { passive: false });
+  }
+
+  document.querySelectorAll<HTMLElement>('.content-scroll-wrap').forEach(setupScrollControls);
+
+  document.querySelectorAll<HTMLElement>('.unit-grade').forEach(grade => {
+    const letter = grade.dataset.letter || grade.textContent || '';
+    const number = grade.dataset.number || '';
+
+    const toggleGrade = () => {
+      const shouldShowNumber = grade.dataset.expanded !== 'true';
+      grade.dataset.expanded = String(shouldShowNumber);
+      grade.textContent = shouldShowNumber ? number : letter;
+      grade.setAttribute('aria-label', shouldShowNumber ? `Grade: ${number}` : `Letter grade: ${letter}`);
+    };
+
+    grade.addEventListener('click', toggleGrade);
+    grade.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleGrade();
+      }
+    });
   });
 </script>
 
@@ -435,11 +513,12 @@ import { projectsData } from '../data/projects.js';
   .edu-list { display: flex; flex-direction: column; }
   .edu-entry {
     display: grid;
-    grid-template-columns: minmax(0, 200px) 1fr;
-    gap: 32px;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 32px;
     padding: 40px 0;
     border-top: 1px solid var(--border);
     min-width: 0;
+    align-items: start;
   }
   .edu-entry:last-child { border-bottom: 1px solid var(--border); }
   .edu-meta {
@@ -448,6 +527,9 @@ import { projectsData } from '../data/projects.js';
     gap: 8px;
     padding-top: 2px;
     min-width: 0;
+    width: 200px;
+    flex-shrink: 0;
+    justify-self: start;
   }
   .edu-period {
     font-size: 11px;
@@ -462,7 +544,15 @@ import { projectsData } from '../data/projects.js';
     color: var(--accent);
     opacity: 0.7;
   }
-  .edu-body { display: flex; flex-direction: column; gap: 6px; }
+  .edu-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: 0;
+    padding-left: 0;
+    min-width: 0;
+    width: 100%;
+  }
   .edu-degree,
   .edu-institution,
   .edu-awards li,
@@ -518,6 +608,7 @@ import { projectsData } from '../data/projects.js';
     position: relative;
     margin-left: 0;
     margin-right: 0;
+    padding-left: 0;
   }
   .edu-scroll-btn {
     position: absolute;
@@ -526,10 +617,10 @@ import { projectsData } from '../data/projects.js';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 100%;
+    width: 20px;
+    height: 20px;
     border: none;
-    background: linear-gradient(to var(--direction, right), var(--bg) 60%, transparent);
+    background: transparent;
     color: var(--muted-text);
     cursor: pointer;
     opacity: 0;
@@ -537,8 +628,8 @@ import { projectsData } from '../data/projects.js';
     transition: color 0.2s, opacity 0.15s;
     z-index: 2;
   }
-  .edu-scroll-btn.left { left: 0; --direction: right; }
-  .edu-scroll-btn.right { right: 0; --direction: left; }
+  .edu-scroll-btn.left { left: -26px; }
+  .edu-scroll-btn.right { right: -26px; }
 
   .edu-scroll-btn.visible {
     opacity: 1;
@@ -564,6 +655,119 @@ import { projectsData } from '../data/projects.js';
   .content-scroll::-webkit-scrollbar { display: none; }
   .content-scroll.dragging { cursor: grabbing; }
   .content-scroll .stack-tag { flex-shrink: 0; }
+
+  .semester-carousel {
+    margin-top: 4px;
+    width: 100%;
+  }
+  .semester-scroll-wrap {
+    position: relative;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .semester-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 18px;
+    padding: 4px 0 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    user-select: none;
+    cursor: default;
+  }
+  .semester-scroll::-webkit-scrollbar { display: none; }
+  .semester-panel {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    min-width: 0;
+    padding: 18px 0 0;
+    background: transparent;
+  }
+  .semester-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+  }
+  .semester-year {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+  .semester-name {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .unit-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .unit-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    cursor: default;
+  }
+  .unit-item:hover,
+  .unit-item:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 80%, var(--border));
+    transform: translateY(-1px);
+  }
+  .unit-code {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+    white-space: nowrap;
+  }
+  .unit-name {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .unit-grade {
+    margin-left: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 4px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.02);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    pointer-events: auto;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .unit-item:hover .unit-grade,
+  .unit-item:focus-visible .unit-grade {
+    opacity: 1;
+    transform: translateX(0);
+  }
   
   .edu-awards { margin-top: 20px; }
   .edu-awards-label {
@@ -599,7 +803,13 @@ import { projectsData } from '../data/projects.js';
   }
   @media (max-width: 700px) {
     .edu-entry { grid-template-columns: 1fr; gap: 12px; }
-    .edu-meta { flex-direction: row; gap: 16px; align-items: center; }
+    .edu-meta {
+      flex-direction: row;
+      gap: 16px;
+      align-items: center;
+      width: 100%;
+      flex-shrink: 1;
+    }
     .edu-body,
     .contents,
     .edu-stats,
