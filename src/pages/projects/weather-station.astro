@@ -1,7 +1,7 @@
 ---
 import Layout from '../../components/layout.astro';
 import { projectsData } from '../../data/projects.js';
-import vaporImage from '../../assets/weather-station.jpg';
+import weatherImage from '../../assets/project.jpg';
 const project = projectsData["weather-station"];
 ---
 
@@ -20,7 +20,7 @@ const project = projectsData["weather-station"];
       </header>
 
       <div class="project-hero-image reveal">
-        <img src={vaporImage.src} alt={project.title} />
+        <img src={weatherImage.src} alt={project.title} />
       </div>
 
       <div class="project-layout">
