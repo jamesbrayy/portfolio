@@ -29,7 +29,49 @@ import { projectsData } from '../data/projects.js';
         </div>
       </div>
     </div>
-    <button class="scroll-arrow" id="scroll-arrow" aria-label="Scroll to projects">
+    <button class="scroll-arrow" id="scroll-arrow" data-next-section="about" aria-label="Scroll to About">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 7L10 13L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">about</span>
+        <span class="section-title">Background.</span>
+      </div>
+      <p class="about-text" id="about-text">
+        I am a second-year physics undergraduate student with a strong focus on the <em>experimental</em> and <em>hands-on</em> aspects of the discipline.
+        While I highly value the theoretical framework of my studies, I am most passionate about validating and exploring predicted phenomena <em>at the bench</em>.
+        <br><br>
+        Outside of my university coursework this manifests as a wide range of <em>self-driven projects</em>, ranging from the <em>design and fabrication</em> of high-voltage circuits to the <em>modelling and visualisation</em> of physical systems with <em>Python</em> and <em>Mathematica</em>.
+      </p>
+      <div class="contents">
+        <p class="contents-label">skills</p>
+        <div class="content-scroll-wrap">
+          <button class="edu-scroll-btn left" aria-label="Scroll left">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M7.5 2L3.5 6L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="content-scroll">
+            <span class="stack-tag">python</span>
+            <span class="stack-tag">mathematica</span>
+            <span class="stack-tag">latex</span>
+            <span class="stack-tag">onshape cad design</span>
+            <span class="stack-tag">kicad circuit design</span>
+          </div>
+          <button class="edu-scroll-btn right" aria-label="Scroll right">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M4.5 2L8.5 6L4.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="scroll-arrow visible" data-next-section="projects" aria-label="Scroll to projects">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M4 7L10 13L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -69,6 +111,11 @@ import { projectsData } from '../data/projects.js';
         />
       </div>
     </div>
+    <button class="scroll-arrow visible" data-next-section="education" aria-label="Scroll to education">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 7L10 13L16 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </section>
 
   <section id="education">
@@ -231,52 +278,17 @@ import { projectsData } from '../data/projects.js';
     </div>
   </section>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">about</span>
-        <span class="section-title">Background.</span>
-      </div>
-      <p class="about-text" id="about-text">
-        I am a physics undergraduate with a strong focus on the <em>experimental</em> and <em>hands-on</em> aspects of the discipline. 
-        While I highly value the theoretical framework of my studies, I am most passionate about validating and exploring predicted phenomena <em>at the bench</em>.
-        <br><br>
-        Outside of my university coursework this manifests as a wide range of <em>self-driven projects</em>, ranging from the <em>design and fabrication</em> of high-voltage circuits to the <em>modelling and visualisation</em> of physical systems with <em>Python</em> and <em>Mathematica</em>.
-      </p>
-      <div class="contents">
-        <p class="contents-label">skills</p>
-        <div class="content-scroll-wrap">
-          <button class="edu-scroll-btn left" aria-label="Scroll left">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M7.5 2L3.5 6L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="content-scroll">
-            <span class="stack-tag">python</span>
-            <span class="stack-tag">mathematica</span>
-            <span class="stack-tag">latex</span>
-            <span class="stack-tag">onshape cad design</span>
-            <span class="stack-tag">kicad circuit design</span>
-          </div>
-          <button class="edu-scroll-btn right" aria-label="Scroll right">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M4.5 2L8.5 6L4.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </Layout>
 
 <script>
-  const scrollArrow = document.getElementById('scroll-arrow');
-  if (scrollArrow) {
+  document.querySelectorAll<HTMLButtonElement>('.scroll-arrow').forEach(scrollArrow => {
     scrollArrow.addEventListener('click', () => {
-      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      const nextSectionId = scrollArrow.dataset.nextSection;
+      if (nextSectionId) {
+        document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
     });
-  }
+  });
 
   const DISCORD_ID = '783832796808478731';
   async function fetchDiscordPresence() {
@@ -484,6 +496,16 @@ import { projectsData } from '../data/projects.js';
     background: var(--bg);
     z-index: 10;
   }
+  #about,
+  #projects {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  #about > .container,
+  #projects > .container {
+    width: 100%;
+  }
   .section-header {
     display: flex;
     align-items: baseline;
@@ -519,7 +541,10 @@ import { projectsData } from '../data/projects.js';
     min-width: 0;
     align-items: start;
   }
-  .edu-entry:last-child { border-bottom: 1px solid var(--border); }
+  .edu-entry:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
   .edu-meta {
     display: flex;
     flex-direction: column;
@@ -717,7 +742,7 @@ import { projectsData } from '../data/projects.js';
     align-items: center;
     gap: 10px;
     min-height: 42px;
-    padding: 8px 12px;
+    padding: 8px 0 8px 12px;
     border: 1px solid var(--border);
     background: transparent;
     transition: border-color 0.2s ease, transform 0.2s ease;
@@ -746,8 +771,8 @@ import { projectsData } from '../data/projects.js';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 34px;
-    padding: 4px 8px;
+    min-width: 28px;
+    padding: 4px 4px;
     border: 1px solid var(--accent);
     border-radius: 999px;
     font-size: 9px;

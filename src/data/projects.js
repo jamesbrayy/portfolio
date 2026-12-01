@@ -2,7 +2,7 @@ export const projectsData = {
   "polar-imaging-cyberdeck": {
     title: "Polar Imaging Cyberdeck",
     tag: "electrodynamics / hardware design",
-    desc: "A portable, fully off-grid system designed to receive and decode weather satellite imagery from polar-orbiting and geostationary satellites via L-band radio.",
+    desc: "A portable, fully off-grid system designed to receive and decode both polar and geostationary weather satellite imagery via L-band radio.",
     date: "2025",
     category: "category",
     stack: "raspberry pi, rf hardware, 3D printing",
@@ -11,7 +11,7 @@ export const projectsData = {
   "highly-inefficient-coil-gun": {
     title: "Highly Inefficient Coil Gun",
     tag: "magnetostatics / pcb design",
-    desc: "My first experiment with pulsed 400V power electronics, finite element electromagnetic analysis, involving rigorous PCB design.",
+    desc: "My first venture into pulsed power electronics, involving finite element electromagnetic analysis and rigorous 400 V high-current capable PCB design.",
     date: "2024",
     category: "category",
     stack: "ATMega 328P, optocouplers, pcb design",
@@ -19,8 +19,8 @@ export const projectsData = {
   },
   "12kv-nst-spark-gap-tesla-coil": {
     title: "12kV NST Spark Gap Tesla Coil",
-    tag: "high voltage / fabrication",
-    desc: "A classic spark gap Tesla coil making use of an old neon sign transformer. Capable of producing ~80 cm arcs and a lot of noise.",
+    tag: "high voltage / resonant circuit design",
+    desc: "A classic spark gap Tesla coil making use of a neon sign transformer. Capable of producing ~80 cm arcs and a lot of noise.",
     date: "2026",
     category: "category",
     stack: "neon sign transformer, ac circuitry, 3D printing",
@@ -29,7 +29,7 @@ export const projectsData = {
   "weather-station": {
     title: "Home Weather Station",
     tag: "atmospheric physics / data processing",
-    desc: "Work in progress!",
+    desc: "Upcoming project.",
     date: "2027",
     category: "category",
     stack: "raspberry pi, forecasting, 3D printing",
